@@ -55,7 +55,7 @@
     "vitest": "^3.2.4"
   },
   "lint-staged": {
-    "src/**/*.{ts}": [
+    "src/**/*.ts": [
       "eslint --fix",
       "prettier --write"
     ]
