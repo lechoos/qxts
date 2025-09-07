@@ -5,6 +5,14 @@
   "main": "dist/index.js",
   "module": "dist/index.esm.js",
   "types": "dist/index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lechoos/qxts.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lechoos/qxts/issues"
+  },
+  "homepage": "https://github.com/lechoos/qxts#readme",
   "files": [
     "dist"
   ],
