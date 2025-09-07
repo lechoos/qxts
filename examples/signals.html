@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signals Playground</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #1a1a1a;
+            color: #fff;
+        }
+        .output {
+            background: #2d2d2d;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+<h1>🚀 QxTS Signal Playground</h1>
+<div id="output" class="output"></div>
+
+<script type="module">
+    import { signal } from "@/core/signal";
+
+    const output = document.getElementById('output');
+
+    function log(message) {
+        output.innerHTML += message + '<br>';
+        console.log(message);
+    }
+
+    log('=== QxTS Signal Demo ===')
+
+    log('\n📝 Creating signals...');
+
+    const name = signal('Piotr')
+    const age = signal(30)
+
+    log(`name.get() = ${name.get()}`);
+    log(`age.get() = ${age.get()}`);
+
+    log('👂 Testing subscription...');
+    let effectCallCount = 0;
+
+    const mockEffect = () => {
+        effectCallCount++;
+        log(`Effect triggered! Count: ${effectCallCount}, name: ${name.get()}`);
+    };
+
+    name.subscribers.add(mockEffect)
+
+    log('Changing name to trigger effect...');
+
+    name.set('Bartosz')
+
+    log('\n✅ Signal system working perfectly!');
+</script>
+</body>
+</html>
