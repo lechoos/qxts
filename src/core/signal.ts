@@ -1,8 +1,9 @@
+import type { EffectFunction, ISignal } from '@/types'
+
+// Global state for dependency tracking
 let currentEffect: EffectFunction | null = null
 
-type EffectFunction = () => void
-
-export class Signal<T> {
+export class Signal<T> implements ISignal<T> {
   private value: T
   private subscribers = new Set<EffectFunction>()
 
@@ -42,6 +43,12 @@ export function signal<T>(value: T): Signal<T> {
   return new Signal(value)
 }
 
-function setTrackingContext(effect: EffectFunction | null): void {
+// Internal tracking function - for the effect system
+export function setTrackingContext(effect: EffectFunction | null): void {
   currentEffect = effect
+}
+
+// Export for the effect system
+export function getCurrentEffect(): EffectFunction | null {
+  return currentEffect
 }
